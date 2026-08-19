@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harsh Gupta — Power BI Developer &amp; BI Engineer</title>
+<meta name="description" content="Portfolio of Harsh Gupta, Power BI Developer & Business Analyst — semantic modeling, DAX, Power Query, and AI-augmented BI development.">
+<meta name="author" content="Harsh Gupta">
+<meta name="theme-color" content="#0A101E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Harsh Gupta — Power BI Developer &amp; BI Engineer">
+<meta property="og:description" content="Explore Harsh Gupta's work in Power BI, business intelligence, DAX, Power Query, SQL, Python, and reporting automation.">
+<meta property="og:url" content="https://tiny-sunshine-1397c9.netlify.app/">
+<link rel="canonical" href="https://tiny-sunshine-1397c9.netlify.app/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A101E;
+    --bg-alt: #0D1426;
+    --surface: #121C33;
+    --surface-2: #17223D;
+    --line: #263356;
+    --line-soft: #1C2740;
+    --gold: #F2C811;
+    --gold-dim: #B99A1E;
+    --cyan: #35C4E0;
+    --green: #34D399;
+    --text: #EEF1F7;
+    --text-dim: #9AA6C2;
+    --text-faint: #5E6B8C;
+    --radius: 10px;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body{
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-attachment: fixed;
+    background-position: center top;
+  }
+
+  a{ color: inherit; }
+  img, svg{ display:block; max-width:100%; }
+  ::selection{ background: var(--gold); color: #14100A; }
+
+  :focus-visible{
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- Top nav ---------- */
+  header.topnav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10,16,30,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topnav .wrap{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+    text-decoration:none;
+  }
+  .brand .dot{
+    width:9px; height:9px; border-radius:2px;
+    background: var(--gold);
+    box-shadow: 0 0 10px rgba(242,200,17,0.7);
+  }
+  nav.links{ display:flex; gap: 28px; }
+  nav.links a{
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration:none;
+    padding: 6px 2px;
+    border-bottom: 1px solid transparent;
+    transition: color .18s ease, border-color .18s ease;
+  }
+  nav.links a:hover{ color: var(--gold); border-color: var(--gold-dim); }
+  .nav-cta{
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--bg);
+    background: var(--gold);
+    padding: 9px 16px;
+    border-radius: 6px;
+    text-decoration:none;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .nav-cta:hover{ transform: translateY(-1px); box-shadow: 0 6px 18px rgba(242,200,17,0.25); }
+  .burger{
+    display:none;
+    flex-direction: column;
+    justify-content:center;
+    align-items:center;
+    gap: 5px;
+    width: 38px; height: 38px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    cursor: pointer;
+    padding: 0;
+  }
+  .burger span{
+    width: 16px; height: 2px;
+    background: var(--text);
+    display:block;
+    transition: transform .22s ease, opacity .22s ease;
+  }
+  .burger[aria-expanded="true"] span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+  .burger[aria-expanded="true"] span:nth-child(2){ opacity: 0; }
+  .burger[aria-expanded="true"] span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+  .nav-right{ display:flex; align-items:center; gap: 12px; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 76px 0 60px;
+  }
+  .hero .grid{
+    display:grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 52px;
+    align-items: start;
+  }
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 22px; height:1px; background: var(--cyan);
+  }
+  h1.name{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 5vw, 3.6rem);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+  .role-line{
+    font-family: var(--font-mono);
+    font-size: 1.02rem;
+    color: var(--gold);
+    margin-bottom: 22px;
+  }
+  .role-line .sep{ color: var(--text-faint); padding: 0 8px; }
+  p.lede{
+    color: var(--text-dim);
+    font-size: 1.03rem;
+    max-width: 54ch;
+    margin-bottom: 30px;
+  }
+  .hero-actions{ display:flex; gap: 14px; flex-wrap: wrap; margin-bottom: 34px;}
+  .btn{
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 12px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
+  }
+  .btn.primary{
+    background: var(--gold);
+    color: #14100A;
+    font-weight: 600;
+    box-shadow: 0 4px 0 var(--gold-dim), 0 10px 22px -6px rgba(242,200,17,0.3);
+  }
+  .btn.primary:hover{ transform: translateY(-2px); box-shadow: 0 6px 0 var(--gold-dim), 0 16px 28px -6px rgba(242,200,17,0.32); }
+  .btn.primary:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--gold-dim), 0 4px 10px -4px rgba(242,200,17,0.3); }
+  .btn.ghost{
+    border: 1px solid var(--line);
+    color: var(--text);
+    background: var(--surface);
+    box-shadow: 0 4px 0 var(--line);
+  }
+  .btn.ghost:hover{ border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); box-shadow: 0 6px 0 var(--line); }
+  .btn.ghost:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+  .btn:focus-visible{ outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+  /* ---------- 3D tilt utilities ---------- */
+  .tilt-wrap{ perspective: 1200px; }
+  .tilt-card{
+    transition: transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .16s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .panel{ transform-style: preserve-3d; }
+  .panel-body, .kpi-row, .chart-card, .slicer-row{ transform-style: preserve-3d; }
+  .kpi, .chart-card{ transition: transform .18s ease, box-shadow .18s ease; }
+  .kpi:hover{ transform: translateZ(20px) translateY(-2px); box-shadow: 0 14px 24px -10px rgba(0,0,0,0.5); }
+  .chart-card:hover{ transform: translateZ(14px); box-shadow: 0 14px 24px -10px rgba(0,0,0,0.5); }
+  .project-grid{ perspective: 1300px; }
+  .project-card{ transition: transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .16s ease; transform-style: preserve-3d; will-change: transform; }
+  .project-card:hover{ box-shadow: 0 26px 44px -18px rgba(0,0,0,0.6); }
+
+  .contact-strip{
+    display:flex; flex-wrap: wrap; gap: 18px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-faint);
+  }
+  .contact-strip a{ color: var(--text-dim); text-decoration:none; }
+  .contact-strip a:hover{ color: var(--cyan); }
+
+  /* ---------- Contact toggle (Email / Call switch) ---------- */
+  .contact-toggle{ max-width: 420px; }
+  .toggle-tabs{
+    display:inline-flex;
+    padding: 4px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    margin-bottom: 16px;
+  }
+  .toggle-tab{
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-dim);
+    background: transparent;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    display:flex; align-items:center; gap:7px;
+    transition: background .18s ease, color .18s ease;
+  }
+  .toggle-tab .ic{ font-size: 0.9rem; }
+  .toggle-tab[aria-selected="true"]{
+    background: var(--gold);
+    color: #14100A;
+    font-weight: 600;
+  }
+  .toggle-tab:not([aria-selected="true"]):hover{ color: var(--text); }
+  .toggle-panels{ position: relative; }
+  .toggle-panel{ display:none; }
+  .toggle-panel.active{
+    display:block;
+    animation: panelIn .22s ease both;
+  }
+  @keyframes panelIn{ from{ opacity:0; transform: translateY(6px);} to{ opacity:1; transform: translateY(0);} }
+  .toggle-value{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--text);
+    margin-bottom: 12px;
+    word-break: break-word;
+  }
+  .toggle-btns{ display:flex; gap: 10px; flex-wrap: wrap; }
+  .copy-btn{ position: relative; }
+  .copy-btn.copied{ color: var(--green); border-color: var(--green); }
+
+  /* ---------- Hero dashboard mock ---------- */
+  .panel{
+    background: linear-gradient(180deg, var(--surface), var(--surface-2));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 60px -20px rgba(0,0,0,0.55);
+    overflow: hidden;
+  }
+  .panel-head{
+    display:flex; align-items:center; justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(255,255,255,0.015);
+  }
+  .panel-head .titles{ display:flex; align-items:center; gap:10px;}
+  .traffic{ display:flex; gap:6px; }
+  .traffic span{ width:9px; height:9px; border-radius:50%; background: var(--line); }
+  .panel-title{
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-dim);
+    letter-spacing: 0.03em;
+  }
+  .live-tag{
+    display:flex; align-items:center; gap:6px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .live-dot{
+    width:6px; height:6px; border-radius:50%; background: var(--green);
+    box-shadow: 0 0 8px rgba(52,211,153,0.9);
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+
+  .panel-body{ padding: 18px; }
+
+  .kpi-row{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi{
+    background: var(--bg-alt);
+    border: 1px solid var(--line-soft);
+    border-radius: 8px;
+    padding: 14px 14px 12px;
+  }
+  .kpi .num{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.7rem;
+    color: var(--text);
+    line-height:1;
+  }
+  .kpi .num .unit{ font-size: 1rem; color: var(--gold); }
+  .kpi .label{
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .chart-card{
+    background: var(--bg-alt);
+    border: 1px solid var(--line-soft);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .chart-card .chart-label{
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 10px;
+    display:flex; justify-content: space-between;
+  }
+  .bars{
+    display:flex; align-items:flex-end; gap: 6px; height: 74px;
+  }
+  .bars .bar{
+    flex:1;
+    background: linear-gradient(180deg, var(--cyan), rgba(53,196,224,0.15));
+    border-radius: 3px 3px 0 0;
+    transform-origin: bottom;
+    animation: grow 1.1s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .bars .bar.gold{ background: linear-gradient(180deg, var(--gold), rgba(242,200,17,0.15)); }
+  @keyframes grow{ from{ transform: scaleY(0);} to{ transform: scaleY(1);} }
+
+  .slicer-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .slicer{
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 6px 12px;
+    background: var(--bg-alt);
+  }
+  .slicer.on{ color: var(--bg); background: var(--gold); border-color: var(--gold); font-weight:600; }
+
+  /* ---------- Section shell ---------- */
+  section{ padding: 96px 0; border-top: 1px solid var(--line-soft); scroll-margin-top: 80px; }
+  .section-head{ margin-bottom: 44px; max-width: 62ch; }
+  .kicker{
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom: 14px;
+  }
+  .kicker .idx{ color: var(--text-faint); }
+  h2{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+  .section-sub{ color: var(--text-dim); font-size: 1rem; }
+
+  /* ---------- Summary ---------- */
+  .summary-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .summary-grid p{ color: var(--text-dim); font-size: 1.02rem; margin-bottom: 16px; }
+  .summary-grid p strong{ color: var(--text); font-weight: 600; }
+  .fact-list{ display:flex; flex-direction: column; gap: 0; }
+  .fact{
+    display:flex; justify-content: space-between; align-items:baseline;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .fact .k{ font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-faint); text-transform: uppercase; letter-spacing: .03em;}
+  .fact .v{ font-family: var(--font-display); font-weight: 600; color: var(--text); text-align:right; }
+
+  /* ---------- Skills ---------- */
+  .skill-board{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .skill-cat{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .skill-cat .cat-title{
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--cyan);
+    margin-bottom: 14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .skill-cat .cat-title .sw{ width:8px; height:8px; border-radius:2px; background: var(--cyan); }
+  .chip-group{ display:flex; flex-wrap:wrap; gap: 8px; }
+  .cat-note{
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: var(--text-faint);
+    line-height: 1.5;
+  }
+  .chip{
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text);
+    background: var(--bg-alt);
+    border: 1px solid var(--line-soft);
+    border-radius: 6px;
+    padding: 6px 10px;
+  }
+  .skill-cat.featured{ border-color: var(--gold-dim); }
+  .skill-cat.featured .cat-title{ color: var(--gold); }
+  .skill-cat.featured .cat-title .sw{ background: var(--gold); }
+  .skill-cat.featured .chip{ border-color: rgba(242,200,17,0.28); }
+
+  /* ---------- Experience timeline ---------- */
+  .timeline{ position:relative; }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left: 130px;
+    top: 6px; bottom: 6px;
+    width: 1px;
+    background: var(--line);
+  }
+  .trow{
+    position: relative;
+    display:grid;
+    grid-template-columns: 130px 1fr;
+    gap: 28px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .trow:last-child{ border-bottom:none; }
+  .trow .dates{
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-faint);
+    padding-top: 4px;
+    position: relative;
+  }
+  .trow .dates::before{
+    content:"";
+    position:absolute;
+    left: 124px;
+    top: 6px;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--gold-dim);
+  }
+  .trow.current .dates::before{ border-color: var(--gold); box-shadow: 0 0 0 4px rgba(242,200,17,0.15); }
+  .trow .role-title{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.08rem;
+    margin-bottom: 2px;
+  }
+  .trow .company{
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--cyan);
+    margin-bottom: 12px;
+  }
+  .trow ul{ list-style:none; }
+  .trow li{
+    position:relative;
+    padding-left: 18px;
+    margin-bottom: 8px;
+    color: var(--text-dim);
+    font-size: 0.94rem;
+  }
+  .trow li::before{
+    content:"▸";
+    position:absolute; left:0; top:0;
+    color: var(--gold-dim);
+    font-size: 0.78rem;
+  }
+  .trow li strong{ color: var(--text); font-weight:600; }
+  .badge-ai{
+    display:inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--bg);
+    background: var(--cyan);
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-left: 8px;
+    vertical-align: middle;
+    font-weight:700;
+  }
+
+  /* ---------- Projects ---------- */
+  .project-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .project-card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .project-top{
+    padding: 20px 22px 14px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .project-num{
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-faint);
+    margin-bottom: 8px;
+  }
+  .project-title{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.18rem;
+    margin-bottom: 10px;
+  }
+  .stack-row{ display:flex; flex-wrap:wrap; gap:6px; }
+  .stack-row span{
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    background: var(--bg-alt);
+    border: 1px solid var(--line-soft);
+    padding: 4px 8px;
+    border-radius: 5px;
+  }
+  .project-body{ padding: 16px 22px 22px; flex:1; }
+  .project-body ul{ list-style:none; }
+  .project-body li{
+    position:relative; padding-left:16px; margin-bottom:9px;
+    color: var(--text-dim); font-size: 0.92rem;
+  }
+  .project-body li::before{
+    content:"—"; position:absolute; left:0; color: var(--text-faint);
+  }
+  .project-body li strong{ color: var(--text); font-weight:600; }
+  .project-card.spotlight{ grid-column: span 2; border-color: var(--gold-dim); }
+  .project-card.spotlight .project-top{ background: linear-gradient(135deg, rgba(242,200,17,0.06), transparent 60%); }
+  .project-card.spotlight .project-body{ display:grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+
+  /* ---------- Education / footer contact ---------- */
+  .edu-grid{ display:grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+  .edu-card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .edu-card .deg{ font-family: var(--font-display); font-weight:600; margin-bottom:6px; }
+  .edu-card .school{ font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim); }
+  .edu-card .yr{ font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-faint); margin-top: 8px; }
+
+  footer{
+    padding: 70px 0 46px;
+    border-top: 1px solid var(--line-soft);
+    text-align:center;
+    scroll-margin-top: 80px;
+  }
+  footer h2{ margin-bottom: 14px; }
+  footer .section-sub{ margin: 0 auto 30px; }
+  .footer-actions{ display:flex; justify-content:center; gap:14px; margin-bottom: 46px; flex-wrap:wrap;}
+  .foot-meta{
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-faint);
+  }
+
+  @media (max-width: 880px){
+    .hero .grid{ grid-template-columns: 1fr; }
+    .summary-grid{ grid-template-columns: 1fr; }
+    .project-grid{ grid-template-columns: 1fr; }
+    .project-card.spotlight{ grid-column: span 1; }
+    .project-card.spotlight .project-body{ grid-template-columns: 1fr; }
+    .edu-grid{ grid-template-columns: 1fr; }
+    .burger{ display:flex; }
+    nav.links{
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      flex-direction: column;
+      gap: 2px;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--line);
+      padding: 6px 24px 4px;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: max-height .3s ease, opacity .22s ease;
+    }
+    header.topnav.nav-open nav.links{
+      max-height: 420px;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    nav.links a{
+      padding: 13px 4px;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 0.82rem;
+    }
+    .timeline::before{ left: 8px; }
+    .trow{ grid-template-columns: 1fr; gap: 6px; }
+    .trow .dates::before{ left: 2px; }
+    .trow .dates{ padding-left: 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  /* ---------- 3D scroll reveal (flip / float in) ---------- */
+  .reveal-3d{
+    opacity: 0;
+    transition: opacity .75s cubic-bezier(.16,.84,.44,1), transform .75s cubic-bezier(.16,.84,.44,1);
+    will-change: transform, opacity;
+  }
+  .reveal-3d.reveal-float{
+    transform: perspective(1400px) rotateX(-14deg) translateY(58px) scale(.96);
+    transform-origin: center bottom;
+  }
+  .reveal-3d.reveal-left{
+    transform: perspective(1400px) rotateY(-32deg) translateX(-46px) scale(.94);
+    transform-origin: left center;
+  }
+  .reveal-3d.reveal-right{
+    transform: perspective(1400px) rotateY(32deg) translateX(46px) scale(.94);
+    transform-origin: right center;
+  }
+  .reveal-3d.reveal-in{
+    opacity: 1;
+    transform: perspective(1400px) rotateX(0deg) rotateY(0deg) translate(0,0) scale(1);
+  }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="wrap">
+    <a href="#top" class="brand"><span class="dot"></span>HARSH GUPTA</a>
+    <nav class="links" id="navLinks">
+      <a href="#summary">About Me</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-cta" href="#contact">Contact</a>
+      <button type="button" class="burger" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" style="border-top:none; padding-top:60px;">
+    <div class="wrap grid">
+      <div>
+        <div class="eyebrow">End-to-End Data Solutions</div>
+        <h1 class="name">Harsh Gupta</h1>
+        <div class="role-line">Data Solutions Professional<span class="sep">/</span>Power BI Developer<span class="sep">/</span>Business Analyst</div>
+        <p class="lede">
+          Data solutions professional with 7+ years across Healthcare RCM, Telecom, and BPO — engineering the
+          complete path from raw source data to a governed, self-refreshing dashboard leadership relies on.
+          Advanced DAX, Power Query, SQL, and Python, with early hands-on use of Claude AI via a Power BI MCP
+          server to build faster without losing control of the model.
+        </p>
+        <div class="contact-toggle" data-contact-toggle>
+          <div class="toggle-tabs" role="tablist" aria-label="Choose contact method">
+            <button type="button" class="toggle-tab" role="tab" aria-selected="true" data-target="email"><span class="ic">@</span>Email</button>
+            <button type="button" class="toggle-tab" role="tab" aria-selected="false" data-target="call"><span class="ic">TEL</span>Call</button>
+          </div>
+          <div class="toggle-panels">
+            <div class="toggle-panel active" data-panel="email" role="tabpanel">
+              <div class="toggle-value">harsh.hg89@gmail.com</div>
+              <div class="toggle-btns">
+                <a class="btn primary" href="mailto:harsh.hg89@gmail.com">Send Email</a>
+                <button type="button" class="btn ghost copy-btn" data-copy="harsh.hg89@gmail.com">Copy</button>
+              </div>
+            </div>
+            <div class="toggle-panel" data-panel="call" role="tabpanel">
+              <div class="toggle-value">+91 93405 53438</div>
+              <div class="toggle-btns">
+                <a class="btn primary" href="tel:+919340553438">Call Now</a>
+                <button type="button" class="btn ghost copy-btn" data-copy="+919340553438">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-strip">
+          <span>Noida, UP 201303, India</span>
+        </div>
+      </div>
+
+      <div class="tilt-wrap">
+      <div class="panel tilt-card" aria-label="Sample live dashboard illustrating dashboard-building skill">
+        <div class="panel-head">
+          <div class="titles">
+            <div class="traffic"><span></span><span></span><span></span></div>
+            <span class="panel-title">RCM_Performance.pbix — Report Canvas</span>
+          </div>
+          <div class="live-tag"><span class="live-dot"></span>Live</div>
+        </div>
+        <div class="panel-body">
+          <div class="kpi-row">
+            <div class="kpi"><div class="num">7<span class="unit">+ yrs</span></div><div class="label">BI Experience</div></div>
+            <div class="kpi"><div class="num">10–11</div><div class="label">Concurrent Clients</div></div>
+            <div class="kpi"><div class="num">80<span class="unit">%</span></div><div class="label">Reporting TAT Cut</div></div>
+            <div class="kpi"><div class="num">100<span class="unit">%</span></div><div class="label">Shrinkage Report Automated</div></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-label"><span>Sample Visualization</span><span>illustrative only</span></div>
+            <div class="bars" id="bars"></div>
+          </div>
+          <div class="slicer-row">
+            <span class="slicer on">Power BI</span>
+            <span class="slicer">DAX</span>
+            <span class="slicer">Power Query</span>
+            <span class="slicer">SQL</span>
+            <span class="slicer">Snowflake</span>
+            <span class="slicer">Claude · MCP</span>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section id="summary">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker"><span class="idx">01</span> About Me</div>
+        <h2>Engineered end-to-end, from raw data to boardroom-ready insight</h2>
+      </div>
+      <div class="summary-grid">
+        <div>
+          <p>
+            <strong>Results-driven data solutions professional</strong> with 7+ years across
+            Healthcare RCM, Telecom, and BPO. I work the complete pipeline — from raw source systems and
+            pipeline engineering, through semantic modeling and DAX/Power Query logic, to the automated
+            refresh that keeps every report current — so stakeholders open a dashboard and trust the number
+            on it.
+          </p>
+          <p>
+            An early adopter of <strong>AI-augmented BI development</strong>: I connect Claude AI to Power BI
+            through an MCP (Model Context Protocol) server to accelerate model design, DAX authoring, and
+            Power Query (M) transformation — every generated artifact is still reviewed and validated by hand
+            before it reaches production.
+          </p>
+          <p>
+            Comfortable owning a build end-to-end: gathering requirements directly from stakeholders,
+            standardizing canonical field names across sources, modeling a clean star schema, and shipping a
+            scheduled, self-refreshing report — the complete path from raw data to a decision leadership acts on.
+          </p>
+        </div>
+        <div class="fact-list">
+          <div class="fact"><span class="k">Based in</span><span class="v">Noida, UP</span></div>
+          <div class="fact"><span class="k">Core Tool</span><span class="v">Power BI · Report Builder</span></div>
+          <div class="fact"><span class="k">Query &amp; Logic</span><span class="v">DAX · Power Query (M) · SQL</span></div>
+          <div class="fact"><span class="k">Cloud</span><span class="v">Snowflake · Fabric · Azure</span></div>
+          <div class="fact"><span class="k">Automation</span><span class="v">Power Automate</span></div>
+          <div class="fact"><span class="k">Domains</span><span class="v">Healthcare RCM · Telecom · BPO</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker"><span class="idx">02</span> Toolset</div>
+        <h2>The stack behind every dashboard</h2>
+        <p class="section-sub">Grouped the way I actually use them — from BI tooling down to the data layer they sit on.</p>
+      </div>
+      <div class="skill-board">
+        <div class="skill-cat">
+          <div class="cat-title"><span class="sw"></span>BI Tools</div>
+          <div class="chip-group">
+            <span class="chip">Power BI Desktop</span>
+            <span class="chip">Power BI Service</span>
+            <span class="chip">Power BI Report Builder</span>
+            <span class="chip">Microsoft Fabric</span>
+          </div>
+        </div>
+        <div class="skill-cat featured">
+          <div class="cat-title"><span class="sw"></span>AI-Assisted Development</div>
+          <div class="chip-group">
+            <span class="chip">Claude AI (Anthropic)</span>
+            <span class="chip">Power BI MCP Server</span>
+            <span class="chip">AI-generated DAX, reviewed</span>
+            <span class="chip">AI-scaffolded Power Query (M)</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <div class="cat-title"><span class="sw"></span>Languages &amp; Query</div>
+          <div class="chip-group">
+            <span class="chip">DAX</span>
+            <span class="chip">Power Query (M)</span>
+            <span class="chip">SQL — joins, CTEs, sub-queries</span>
+            <span class="chip">Python</span>
+            <span class="chip">Pandas — primary, data transformation</span>
+            <span class="chip">NumPy</span>
+            <span class="chip">Matplotlib</span>
+            <span class="chip">Seaborn</span>
+          </div>
+          <div class="cat-note">Pandas does the heavy lifting for transformation; NumPy for numeric ops, Matplotlib/Seaborn for exploratory plots before data lands in Power BI.</div>
+        </div>
+        <div class="skill-cat">
+          <div class="cat-title"><span class="sw"></span>Cloud &amp; Data Warehousing</div>
+          <div class="chip-group">
+            <span class="chip">Snowflake</span>
+            <span class="chip">SQL Server</span>
+            <span class="chip">Microsoft Fabric</span>
+            <span class="chip">Azure Data Gateway</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <div class="cat-title"><span class="sw"></span>Automation</div>
+          <div class="chip-group">
+            <span class="chip">Power Automate</span>
+            <span class="chip">Paginated Reports</span>
+            <span class="chip">Scheduled Email Delivery</span>
+            <span class="chip">AI Visuals in Power BI</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <div class="cat-title"><span class="sw"></span>Domains</div>
+          <div class="chip-group">
+            <span class="chip">Healthcare RCM</span>
+            <span class="chip">Telecom</span>
+            <span class="chip">BPO Operations</span>
+            <span class="chip">Advanced Excel</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker"><span class="idx">03</span> Career</div>
+        <h2>Experience timeline</h2>
+        <p class="section-sub">Six roles across data, telecom operations, and BI — each one handing more of the reporting stack to me.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="trow current">
+          <div class="dates">Aug 2025 —<br>Present</div>
+          <div>
+            <div class="role-title">Business Analyst — Healthcare RCM</div>
+            <div class="company">Jindalx Ltd · Noida, Delhi NCR</div>
+            <ul>
+              <li>Translated stakeholder requirements into Power BI dashboard designs, standardizing canonical field names across RCM sources.</li>
+              <li>Configured data gateway connections and automated refresh + email notifications on schedule.</li>
+              <li><strong>Set up a Claude AI + Power BI MCP server integration</strong> to co-develop semantic models, DAX measures, and Power Query (M) steps against live model metadata.<span class="badge-ai">AI + MCP</span></li>
+              <li>Automated Shrinkage Reports via Report Builder + Power Automate, eliminating manual effort.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="trow">
+          <div class="dates">Feb 2025 —<br>Aug 2025</div>
+          <div>
+            <div class="role-title">Power BI Developer — Healthcare RCM KPI Monitoring</div>
+            <div class="company">Scale Healthcare · Mohali</div>
+            <ul>
+              <li>Deployed interactive dashboards monitoring critical RCM KPIs across multiple healthcare clients, with AI-powered visuals for predictive insight.</li>
+              <li>Built optimized semantic models with advanced DAX and Python data pre-processing (<strong>Pandas</strong> for transformation, NumPy for numeric work, Matplotlib/Seaborn for exploratory charts) for high-volume datasets.</li>
+              <li>Used Microsoft Fabric and Snowflake for scalable cloud ingestion, improving report performance.</li>
+              <li><strong>Built a Fabric pipeline end-to-end:</strong> ingested raw source data into a OneLake Lakehouse, transformed it (cleaning, joins, standardizing canonical fields), then loaded the modeled output into a Fabric Data Warehouse layer for direct Power BI consumption.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="trow">
+          <div class="dates">Oct 2023 —<br>Feb 2025</div>
+          <div>
+            <div class="role-title">System Analyst — AR &amp; Denial Management</div>
+            <div class="company">Jindalx Ltd · Noida, Delhi NCR</div>
+            <ul>
+              <li>Designed AR aging, denial rate, collections, and payer performance dashboards.</li>
+              <li>Built BPO/RCM paginated reports with automated email delivery, <strong>cutting reporting TAT by 80%</strong>.</li>
+              <li>Led weekly reviews with billing, coding, and collections teams to align metrics with business needs.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="trow">
+          <div class="dates">Sep 2022 —<br>Oct 2023</div>
+          <div>
+            <div class="role-title">Data Analyst — Provider &amp; Sales Reporting</div>
+            <div class="company">Almond Solution Pvt. Ltd. · Gurgaon, Delhi NCR</div>
+            <ul>
+              <li>Delivered BI consulting with advanced DAX, Power Query, and SQL — sub-queries, joins, drill-downs.</li>
+              <li>Designed dual-axis charts and calculated measures for executive-ready sales KPI views.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="trow">
+          <div class="dates">Mar 2021 —<br>Sep 2022</div>
+          <div>
+            <div class="role-title">MIS Coordinator — Network Services</div>
+            <div class="company">Planet PCI Infotech · Gurgaon, Delhi NCR</div>
+            <ul>
+              <li>Managed centralized reporting for 50+ network service tickets and vendor performance trends.</li>
+              <li>Built the team's first Power BI prototypes, moving reporting off static Excel.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="trow">
+          <div class="dates">Dec 2018 —<br>Mar 2021</div>
+          <div>
+            <div class="role-title">Executive — PMO &amp; Revenue KPI Reporting</div>
+            <div class="company">Huawei Telecommunication · Gurgaon, Delhi NCR</div>
+            <ul>
+              <li>Managed the Huawei ISDP portal and SQL database; built PMO reports for revenue KPIs and rollout milestones.</li>
+              <li>Pioneered structured SQL + Power BI reporting workflows later adopted org-wide.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker"><span class="idx">04</span> Selected Work</div>
+        <h2>Projects</h2>
+        <p class="section-sub">Four builds that show the range — from a fully automated reporting engine to the modeling discipline underneath it.</p>
+      </div>
+
+      <div class="project-grid">
+        <div class="project-card spotlight">
+          <div class="project-top">
+            <div class="project-num">Featured Build</div>
+            <div class="project-title">Zero-Touch Shrinkage Reporting Engine</div>
+            <div class="stack-row"><span>SQL Server</span><span>Power BI Report Builder</span><span>Power Automate</span></div>
+          </div>
+          <div class="project-body">
+            <ul>
+              <li>Automated end-to-end: <strong>SQL Server → semantic model → paginated report → email delivery</strong>, removing 100% of manual effort.</li>
+              <li>Structured a governed semantic model integrated with Report Builder for custom-formatted, business-ready output.</li>
+            </ul>
+            <ul>
+              <li>Scheduled distribution with content embedded in the email body and as attachments — zero-delay stakeholder delivery.</li>
+              <li>Now the template other paginated RCM reports are built from.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-num">RCM Intelligence Suite</div>
+            <div class="project-title">Multi-Client KPI Command Center</div>
+            <div class="stack-row"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Python</span></div>
+          </div>
+          <div class="project-body">
+            <ul>
+              <li>KPI monitoring across 10–11 clients on one optimized model.</li>
+              <li>Dynamic field parameters for weekly/monthly views; AI visuals for trend detection.</li>
+              <li>Faster denial-rate, AR aging, and payer-performance visibility for leadership.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-num">AI + MCP</div>
+            <div class="project-title">Semantic Modeling with Claude + Power BI MCP Server</div>
+            <div class="stack-row"><span>Claude AI</span><span>MCP Server</span><span>DAX</span><span>Power Query (M)</span></div>
+          </div>
+          <div class="project-body">
+            <ul>
+              <li>Connected Claude AI to live semantic models via a Power BI MCP server for AI-assisted DAX, calculation groups, and M scripting.</li>
+              <li>Every AI-generated expression validated against source data before publishing — speed without losing control.</li>
+              <li>Built a reusable DAX/Power Query pattern library from the workflow.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-num">Data Modeling</div>
+            <div class="project-title">Power Query Normalization &amp; Star-Schema Redesign</div>
+            <div class="stack-row"><span>Power Query (M)</span><span>Star Schema</span><span>SQL Server</span><span>Snowflake</span></div>
+          </div>
+          <div class="project-body">
+            <ul>
+              <li>Re-engineered flat, denormalized extracts into a clean star schema; unpivoted wide date columns into a tall fact table.</li>
+              <li>Split repeating attributes into dimension tables; de-duplicated with Group By to kill many-to-many errors.</li>
+              <li><strong>Layered the model into Staging and Production</strong> — staging queries kept "Enable Load" off, so only clean production tables reach the report.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker"><span class="idx">05</span> Foundation</div>
+        <h2>Education</h2>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="deg">B.A. (3-Year Degree)</div>
+          <div class="school">CSJM University</div>
+          <div class="yr">2020</div>
+        </div>
+        <div class="edu-card">
+          <div class="deg">Diploma in Electronics &amp; Communication Engineering</div>
+          <div class="school">BTEUP Lucknow</div>
+          <div class="yr">2017</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk about your reporting stack</h2>
+    <p class="section-sub">Open to Power BI Developer, BI Engineer, and Business Analyst roles — remote or Delhi NCR.</p>
+    <div class="footer-actions">
+      <div class="contact-toggle" data-contact-toggle style="text-align:left;">
+        <div class="toggle-tabs" role="tablist" aria-label="Choose contact method">
+          <button type="button" class="toggle-tab" role="tab" aria-selected="true" data-target="email"><span class="ic">@</span>Email</button>
+          <button type="button" class="toggle-tab" role="tab" aria-selected="false" data-target="call"><span class="ic">TEL</span>Call</button>
+        </div>
+        <div class="toggle-panels">
+          <div class="toggle-panel active" data-panel="email" role="tabpanel">
+            <div class="toggle-value">harsh.hg89@gmail.com</div>
+            <div class="toggle-btns">
+              <a class="btn primary" href="mailto:harsh.hg89@gmail.com">Send Email</a>
+              <button type="button" class="btn ghost copy-btn" data-copy="harsh.hg89@gmail.com">Copy</button>
+            </div>
+          </div>
+          <div class="toggle-panel" data-panel="call" role="tabpanel">
+            <div class="toggle-value">+91 93405 53438</div>
+            <div class="toggle-btns">
+              <a class="btn primary" href="tel:+919340553438">Call Now</a>
+              <button type="button" class="btn ghost copy-btn" data-copy="+919340553438">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-meta">Noida, UP 201303, India · Built &amp; maintained as a single-file portfolio</div>
+  </div>
+</footer>
+
+<script>
+  // Generate the hero AR-aging bar chart with varied, deterministic heights
+  (function(){
+    var container = document.getElementById('bars');
+    var heights = [38, 52, 45, 63, 58, 74, 66, 82, 70, 90, 60, 48];
+    heights.forEach(function(h, i){
+      var bar = document.createElement('div');
+      bar.className = 'bar' + (i % 3 === 0 ? ' gold' : '');
+      bar.style.height = h + '%';
+      bar.style.animationDelay = (i * 0.05) + 's';
+      container.appendChild(bar);
+    });
+  })();
+
+  // Mobile dropdown navigation
+  (function(){
+    var header = document.querySelector('.topnav');
+    var btn = document.getElementById('navToggle');
+    var navLinks = document.getElementById('navLinks');
+    if (!header || !btn || !navLinks) return;
+
+    function closeMenu(){
+      header.classList.remove('nav-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', function(){
+      var isOpen = header.classList.toggle('nav-open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    navLinks.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('click', function(e){
+      if (!header.contains(e.target)) closeMenu();
+    });
+
+    window.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') closeMenu();
+    });
+  })();
+
+  // Ensure clicking any in-page nav link (About/Experience/Skills/Projects/Contact)
+  // instantly reveals the target section instead of waiting on the scroll-triggered
+  // 3D reveal animation — fixes "clicking the menu doesn't seem to go anywhere".
+  (function(){
+    document.querySelectorAll('a[href^="#"]').forEach(function(link){
+      link.addEventListener('click', function(){
+        var id = link.getAttribute('href').slice(1);
+        var target = id ? document.getElementById(id) : null;
+        if (!target) return;
+        target.classList.add('reveal-in');
+        target.querySelectorAll('.reveal-3d').forEach(function(el){
+          el.classList.add('reveal-in');
+        });
+      });
+    });
+  })();
+
+  // 3D tilt on hero panel + project cards
+  (function(){
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var canHover = window.matchMedia('(hover: hover)').matches;
+    if (reduceMotion || !canHover) return;
+
+    function addTilt(el, maxTilt, scale){
+      el.addEventListener('mousemove', function(e){
+        var rect = el.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        var rotateY = ((x - rect.width / 2) / (rect.width / 2)) * maxTilt;
+        var rotateX = -((y - rect.height / 2) / (rect.height / 2)) * maxTilt;
+        el.style.transform = 'perspective(1000px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) scale3d(' + scale + ',' + scale + ',' + scale + ')';
+      });
+      el.addEventListener('mouseleave', function(){
+        el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)';
+      });
+    }
+
+    var heroPanel = document.querySelector('.tilt-wrap .panel');
+    if (heroPanel) addTilt(heroPanel, 7, 1.015);
+
+    document.querySelectorAll('.project-card').forEach(function(card){
+      addTilt(card, 5, 1.02);
+    });
+  })();
+
+  // Functional Email / Call contact toggle
+  (function(){
+    document.querySelectorAll('[data-contact-toggle]').forEach(function(widget){
+      var tabs = widget.querySelectorAll('.toggle-tab');
+      var panels = widget.querySelectorAll('.toggle-panel');
+
+      tabs.forEach(function(tab){
+        tab.addEventListener('click', function(){
+          var target = tab.getAttribute('data-target');
+          tabs.forEach(function(t){ t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+          panels.forEach(function(p){
+            var match = p.getAttribute('data-panel') === target;
+            p.classList.toggle('active', match);
+          });
+        });
+      });
+
+      widget.querySelectorAll('.copy-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var value = btn.getAttribute('data-copy');
+          var done = function(){
+            var original = btn.textContent;
+            btn.textContent = 'Copied!';
+            btn.classList.add('copied');
+            setTimeout(function(){
+              btn.textContent = original;
+              btn.classList.remove('copied');
+            }, 1500);
+          };
+          if (navigator.clipboard && window.isSecureContext){
+            navigator.clipboard.writeText(value).then(done).catch(function(){ fallbackCopy(value, done); });
+          } else {
+            fallbackCopy(value, done);
+          }
+        });
+      });
+    });
+
+    function fallbackCopy(value, done){
+      var ta = document.createElement('textarea');
+      ta.value = value;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { /* clipboard unavailable */ }
+      document.body.removeChild(ta);
+    }
+  })();
+
+  // Reveal-on-scroll: 3D flip / float entrances
+  (function(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+
+    document.querySelectorAll('main > section, footer').forEach(function(el){
+      el.classList.add('reveal-3d', 'reveal-float');
+    });
+
+    document.querySelectorAll('.trow').forEach(function(el, i){
+      el.classList.add('reveal-3d', i % 2 === 0 ? 'reveal-left' : 'reveal-right');
+    });
+
+    document.querySelectorAll('.project-card').forEach(function(el, i){
+      el.classList.add('reveal-3d', i % 2 === 0 ? 'reveal-left' : 'reveal-right');
+      el.style.transitionDelay = (i % 2) * 0.09 + 's';
+    });
+
+    document.querySelectorAll('.skill-cat').forEach(function(el, i){
+      el.classList.add('reveal-3d', 'reveal-float');
+      el.style.transitionDelay = (i % 3) * 0.08 + 's';
+    });
+
+    document.querySelectorAll('.edu-card').forEach(function(el, i){
+      el.classList.add('reveal-3d', i % 2 === 0 ? 'reveal-left' : 'reveal-right');
+    });
+
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('reveal-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal-3d').forEach(function(el){ io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
