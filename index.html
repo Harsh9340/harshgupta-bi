@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Harsh Gupta — Power BI Developer &amp; BI Engineer</title>
-<meta name="description" content="Portfolio of Harsh Gupta, Power BI Developer & Business Analyst — semantic modeling, DAX, Power Query, and AI-augmented BI development.">
+<meta name="description" content="Portfolio of Harsh Gupta, Senior Business Analyst & Power BI Developer — semantic modeling, DAX, Power Query, and AI-augmented BI development.">
 <meta name="author" content="Harsh Gupta">
 <meta name="theme-color" content="#0A101E">
 <meta property="og:type" content="website">
@@ -631,6 +631,90 @@
   .project-card.spotlight .project-top{ background: linear-gradient(135deg, rgba(242,200,17,0.06), transparent 60%); }
   .project-card.spotlight .project-body{ display:grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
 
+  /* ---------- Resume download ---------- */
+  .resume-shell{
+    position: relative;
+    display:grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr);
+    gap: 34px;
+    align-items: center;
+    padding: 36px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 58%, rgba(53,196,224,0.08) 100%);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 28px 64px -34px rgba(0,0,0,.7);
+  }
+  .resume-shell::after{
+    content:"";
+    position:absolute;
+    width: 240px;
+    height: 240px;
+    right: -110px;
+    bottom: -145px;
+    border: 1px solid rgba(242,200,17,.25);
+    border-radius: 50%;
+    pointer-events:none;
+  }
+  .resume-copy{ position:relative; z-index:1; }
+  .resume-label{
+    font-family: var(--font-mono);
+    color: var(--cyan);
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .resume-copy h3{
+    max-width: 16ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.55rem, 3vw, 2.35rem);
+    line-height: 1.12;
+    margin-bottom: 14px;
+  }
+  .resume-copy p{ max-width: 58ch; color: var(--text-dim); margin-bottom: 24px; }
+  .resume-actions{ display:flex; gap:12px; flex-wrap:wrap; }
+  .resume-actions .btn{ gap:9px; }
+  .resume-actions svg{ width:17px; height:17px; }
+  .resume-document{
+    position:relative;
+    z-index:1;
+    min-height: 250px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .resume-page{
+    width: 178px;
+    aspect-ratio: .72;
+    padding: 20px 18px;
+    color: #151A25;
+    background: #F4F1E8;
+    border-radius: 4px;
+    box-shadow: 16px 18px 0 rgba(10,16,30,.45), 0 22px 44px rgba(0,0,0,.3);
+    transform: rotate(3deg);
+    transition: transform .2s ease;
+  }
+  .resume-shell:hover .resume-page{ transform: rotate(1deg) translateY(-5px); }
+  .resume-page-name{ font-family: var(--font-display); font-size: 1rem; font-weight:700; line-height:1.1; }
+  .resume-page-role{ margin:5px 0 16px; font-family: var(--font-mono); font-size:.43rem; color:#526071; text-transform:uppercase; letter-spacing:.06em; }
+  .resume-rule{ height:3px; width:38px; background:#D1A900; margin-bottom:14px; }
+  .resume-line{ height:4px; margin-bottom:7px; border-radius:4px; background:#C9CDD1; }
+  .resume-line.short{ width:68%; }
+  .resume-line.tiny{ width:45%; }
+  .resume-file-meta{
+    position:absolute;
+    right: 0;
+    bottom: 4px;
+    padding: 7px 10px;
+    font-family: var(--font-mono);
+    font-size: .65rem;
+    color: var(--text);
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+
   /* ---------- Education / footer contact ---------- */
   .edu-grid{ display:grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
   .edu-card{
@@ -664,6 +748,8 @@
     .project-grid{ grid-template-columns: 1fr; }
     .project-card.spotlight{ grid-column: span 1; }
     .project-card.spotlight .project-body{ grid-template-columns: 1fr; }
+    .resume-shell{ grid-template-columns: 1fr; }
+    .resume-document{ min-height: 220px; }
     .edu-grid{ grid-template-columns: 1fr; }
     .burger{ display:flex; }
     nav.links{
@@ -734,6 +820,7 @@
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-right">
@@ -752,7 +839,7 @@
       <div>
         <div class="eyebrow">End-to-End Data Solutions</div>
         <h1 class="name">Harsh Gupta</h1>
-        <div class="role-line">Data Solutions Professional<span class="sep">/</span>Power BI Developer<span class="sep">/</span>Business Analyst</div>
+        <div class="role-line">Data Solutions Professional<span class="sep">/</span>Power BI Developer<span class="sep">/</span>Senior Business Analyst</div>
         <p class="lede">
           Data solutions professional with 7+ years across Healthcare RCM, Telecom, and BPO — engineering the
           complete path from raw source data to a governed, self-refreshing dashboard leadership relies on.
@@ -938,20 +1025,32 @@
       <div class="section-head">
         <div class="kicker"><span class="idx">03</span> Career</div>
         <h2>Experience timeline</h2>
-        <p class="section-sub">Six roles across data, telecom operations, and BI — each one handing more of the reporting stack to me.</p>
+        <p class="section-sub">Seven roles across data, telecom operations, and BI — each one handing more of the reporting stack to me.</p>
       </div>
 
       <div class="timeline">
         <div class="trow current">
-          <div class="dates">Aug 2025 —<br>Present</div>
+          <div class="dates">Apr 2026 —<br>Present</div>
           <div>
-            <div class="role-title">Business Analyst — Healthcare RCM</div>
+            <div class="role-title">Senior Business Analyst — Healthcare RCM</div>
             <div class="company">Jindalx Ltd · Noida, Delhi NCR</div>
             <ul>
               <li>Translated stakeholder requirements into Power BI dashboard designs, standardizing canonical field names across RCM sources.</li>
               <li>Configured data gateway connections and automated refresh + email notifications on schedule.</li>
               <li><strong>Set up a Claude AI + Power BI MCP server integration</strong> to co-develop semantic models, DAX measures, and Power Query (M) steps against live model metadata.<span class="badge-ai">AI + MCP</span></li>
               <li>Automated Shrinkage Reports via Report Builder + Power Automate, eliminating manual effort.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="trow">
+          <div class="dates">Aug 2025 —<br>Mar 2026</div>
+          <div>
+            <div class="role-title">Business Analyst — Healthcare RCM</div>
+            <div class="company">Jindalx Ltd · Noida, Delhi NCR</div>
+            <ul>
+              <li>Translated stakeholder requirements into Power BI dashboard designs and standardized canonical field names across RCM sources.</li>
+              <li>Established automated refresh, notification, and reporting workflows that supported progression into the senior role.</li>
             </ul>
           </div>
         </div>
@@ -1098,11 +1197,51 @@
     </div>
   </section>
 
+  <!-- RESUME -->
+  <section id="resume">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker"><span class="idx">05</span> Career Snapshot</div>
+        <h2>Resume</h2>
+        <p class="section-sub">A concise overview of my experience, technical toolkit, and reporting impact.</p>
+      </div>
+
+      <div class="resume-shell">
+        <div class="resume-copy">
+          <div class="resume-label">Available as PDF</div>
+          <h3>Take the full career story with you.</h3>
+          <p>Download my resume for a detailed view of my Senior Business Analyst experience, Power BI delivery work, technical skills, and education.</p>
+          <div class="resume-actions">
+            <a class="btn primary" href="assets/Harsh-Gupta-Resume.pdf" download="Harsh-Gupta-Resume.pdf" aria-label="Download Harsh Gupta's resume as a PDF">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download Resume
+            </a>
+            <a class="btn ghost" href="assets/Harsh-Gupta-Resume.pdf" target="_blank" rel="noopener" aria-label="Open Harsh Gupta's resume PDF in a new tab">View PDF</a>
+          </div>
+        </div>
+        <div class="resume-document" aria-hidden="true">
+          <div class="resume-page">
+            <div class="resume-page-name">Harsh Gupta</div>
+            <div class="resume-page-role">Senior Business Analyst · Power BI Developer</div>
+            <div class="resume-rule"></div>
+            <div class="resume-line"></div>
+            <div class="resume-line short"></div>
+            <div class="resume-line"></div>
+            <div class="resume-line tiny"></div>
+            <div class="resume-line"></div>
+            <div class="resume-line short"></div>
+          </div>
+          <div class="resume-file-meta">PDF · 3 pages</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- EDUCATION -->
   <section id="education">
     <div class="wrap">
       <div class="section-head">
-        <div class="kicker"><span class="idx">05</span> Foundation</div>
+        <div class="kicker"><span class="idx">06</span> Foundation</div>
         <h2>Education</h2>
       </div>
       <div class="edu-grid">
@@ -1124,7 +1263,7 @@
 <footer id="contact">
   <div class="wrap">
     <h2>Let's talk about your reporting stack</h2>
-    <p class="section-sub">Open to Power BI Developer, BI Engineer, and Business Analyst roles — remote or Delhi NCR.</p>
+    <p class="section-sub">Open to Power BI Developer, BI Engineer, and Senior Business Analyst roles — remote or Delhi NCR.</p>
     <div class="footer-actions">
       <div class="contact-toggle" data-contact-toggle style="text-align:left;">
         <div class="toggle-tabs" role="tablist" aria-label="Choose contact method">
